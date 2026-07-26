@@ -1,0 +1,8 @@
+# PDFs generados
+App/*.pdf
+
+# Scripts de prueba
+App/test-pdf.js
+
+# Archivos de Claude Code (sesión local)
+.claude/

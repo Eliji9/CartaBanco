@@ -1,0 +1,48 @@
+{
+  "cds": {
+    "requires": {
+      "zui_invoiceheader": {
+        "kind": "odata",
+        "model": "srv/external",
+        "csrf": true,
+        "[hybrid]": {
+          "credentials": {
+            "destination": "DEST_CARTA_PAGO",
+            "path": "/sap/opu/odata4/sap/zui_invoiceheader_o4/srvd/sap/zui_invoiceheader/0001/"
+          }
+        }
+      },
+      "html5-repo": true,
+      "zui_invoiceheader_new": {
+        "kind": "odata",
+        "model": "srv/external/zui_invoiceheader_new"
+      }
+    }
+  },
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4",
+    "@sap/cds": "^10.0.3",
+    "handlebars": "^4.7.9",
+    "puppeteer": "^25.3.0"
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "devDependencies": {
+    "@sap/cds-dk": "^10",
+    "cds-plugin-ui5": "^0.17.0",
+    "rimraf": "^5.0.5",
+    "mbt": "^1.2.49"
+  },
+  "scripts": {
+    "watch-invoicelist": "cds watch --open cartabanco.invoicelist/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "undeploy": "cf undeploy cap-invoice-srv --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
+  },
+  "sapux": [
+    "app/invoicelist"
+  ]
+}
